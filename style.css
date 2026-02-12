@@ -1,0 +1,162 @@
+
+body {
+    background-color: #FFEB3B; /* Amarillo */
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.game-container {
+    background-color: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    max-width: 900px;
+    width: 95%;
+}
+
+h1 {
+    color: #1976D2; /* Azul */
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column; /* Por defecto, se apilan en móviles */
+    align-items: center;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .game-area {
+        flex-direction: row; /* En pantallas grandes, se ponen lado a lado */
+        justify-content: space-around;
+        align-items: flex-start;
+    }
+}
+
+.drawing-container {
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#hangman-svg {
+    border: 1px dashed #bbb;
+    margin-bottom: 1rem;
+}
+
+#hangman-svg .hidden {
+    display: none;
+}
+
+.word-section {
+    flex-grow: 1; /* Ocupa el espacio restante */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.word-display {
+    font-size: 2.5rem;
+    letter-spacing: 0.8rem;
+    margin: 1.5rem 0;
+    font-weight: bold;
+    color: #333;
+    word-break: break-all; /* Para palabras muy largas en pantallas pequeñas */
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(35px, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    max-width: 500px; /* Limita el ancho del teclado */
+    width: 100%;
+}
+
+button.letter {
+    padding: 0.8rem 0.5rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    background-color: #2196F3; /* Azul */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 3px #1976D2;
+}
+
+button.letter:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px #1976D2;
+}
+
+button.letter:disabled {
+    background-color: #BDBDBD;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+button.letter:hover:not(:disabled) {
+    background-color: #0D47A1;
+}
+
+#reset-btn {
+    padding: 1rem 2rem;
+    background-color: #4CAF50; /* Verde */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 4px #388E3C;
+}
+
+#reset-btn:hover {
+    background-color: #388E3C;
+}
+
+#reset-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px #388E3C;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    min-height: 1.5rem; /* Para evitar saltos de diseño */
+}
+
+.error-text {
+    color: #F44336; /* Rojo */
+}
+.success-text {
+    color: #4CAF50; /* Verde */
+}
+
+/* Animación para el número de errores */
+@keyframes pulseRed {
+    0% { color: #F44336; transform: scale(1); }
+    50% { color: #D32F2F; transform: scale(1.1); }
+    100% { color: #F44336; transform: scale(1); }
+}
+
+#mistakes.pulsing {
+    animation: pulseRed 0.5s ease-in-out;
+}

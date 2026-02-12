@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Ahorcado - Juego</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>¡El Ahorcado!</h1>
+        
+        <div class="game-area">
+            <div class="drawing-container">
+                <svg id="hangman-svg" width="200" height="250">
+                    <line x1="10" y1="240" x2="190" y2="240" stroke="black" stroke-width="4"/>
+                    <line x1="50" y1="240" x2="50" y2="10" stroke="black" stroke-width="4"/>
+                    <line x1="50" y1="10" x2="150" y2="10" stroke="black" stroke-width="4"/>
+                    <line x1="150" y1="10" x2="150" y2="40" stroke="black" stroke-width="4"/>
+
+                    <circle id="head" cx="150" cy="70" r="30" stroke="black" stroke-width="4" fill="transparent" class="hidden"/>
+                    <line id="body" x1="150" y1="100" x2="150" y2="180" stroke="black" stroke-width="4" class="hidden"/>
+                    <line id="left-arm" x1="150" y1="120" x2="110" y2="150" stroke="black" stroke-width="4" class="hidden"/>
+                    <line id="right-arm" x1="150" y1="120" x2="190" y2="150" stroke="black" stroke-width="4" class="hidden"/>
+                    <line id="left-leg" x1="150" y1="180" x2="120" y2="220" stroke="black" stroke-width="4" class="hidden"/>
+                    <line id="right-leg" x1="150" y1="180" x2="180" y2="220" stroke="black" stroke-width="4" class="hidden"/>
+                </svg>
+                <p>Errores: <span id="mistakes">0</span> / 6</p>
+            </div>
+            
+            <div class="word-section">
+                <div id="word-display" class="word-display"></div>
+                <p id="message"></p>
+                <div id="keyboard" class="keyboard"></div>
+                <button id="reset-btn">Nuevo Juego</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
